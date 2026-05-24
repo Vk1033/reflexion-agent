@@ -14,7 +14,12 @@ from langchain_nvidia_ai_endpoints import ChatNVIDIA
 from schemas import AnswerQuestion, ReviseAnswer
 
 load_dotenv()
-llm = ChatNVIDIA(model="stepfun-ai/step-3.5-flash", max_completion_tokens=4096)
+llm = ChatNVIDIA(
+    model="stepfun-ai/step-3.5-flash",
+    temperature=1,
+    top_p=0.9,
+    max_completion_tokens=16384,
+)
 parser = JsonOutputToolsParser(return_id=True)
 parser_pydantic = PydanticToolsParser(tools=[AnswerQuestion])
 
