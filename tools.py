@@ -9,9 +9,9 @@ load_dotenv()
 tavily_tool = TavilySearch(max_results=1)
 
 
-def search_with_tavily(queries: list[str], **kwargs):
+def search_with_tavily(search_queries: list[str], **kwargs):
     """Run the queries"""
-    return tavily_tool.batch([{"query": query} for query in queries])
+    return tavily_tool.batch([{"query": query} for query in search_queries])
 
 
 execute_tools = ToolNode(
